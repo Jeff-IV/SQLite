@@ -1,0 +1,115 @@
+Campos o Fields (columnas)
+Registro o register (filas)
+Tabla o table (estructura de datos donde se almacenan los datos en filas y columnas)
+valor de campo o field value (dato almacenado en una posición i,j de la tabla)
+Identificador o ID (identificador del registro, puede ser una primaryKey(PK) o una ForeignKey(FK) la FK hace referencia a una PK de otra tabla)
+SQLite NO ES CASE SENSITIVE, osea que no le importa si es mayúscula o minúscula
+
+
+CREATE TABLE "nombreTabla" (
+    "nombreCampo1" TIPODATO,
+    "nombrePK" TIPO DATO, PRIMARY KEY ("nombrePK"), --> aquí creamos una PK, en el segundo argumento del paréntesis agregamos AUTOINCREMENT para que se incremente en 1 cada que se agregue un nuevo registro
+    etc...
+); (Creando una tabla y sus respectivos campos)
+
+----------------------------------------INSERTANDO------------------------------------------
+INSERT INTO nombreTabla (nombreCampo1,nombreCampo2,nombreCampo3,etc...) VALUES (valor1, valor2, valor3, etc..), (valor1.1, valor2.1, valor3.1, etc...); (Agregando nuevos registros con los valores entregados)
+
+----------------------------------------ELIMINANDO------------------------------------------
+DELETE FROM nombreTabla (Eliminando la tabla)
+
+----------------------------------------ACTUALIZANDO------------------------------------------
+UPDATE nombreTabla SET nombreCampo = nuevoValor , nombreCampo2 = nuevoValor2 , ... CONDICION (Actualizando uno varios valores de campo por otro valor según una condición especificada)
+
+---------------------------------------SELECCIONANDO----------------------------------------
+SELECT * FROM nombreTabla (Seleccionando todos los campos de una tabla)
+SELECT nombreCampo FROM nombreTabla (Seleccionando un campo especifico de una tabla)
+SELECT nombreCampo AS nuevoNombreTemporal FROM nombreTabla (Seleccionando un campo especifico de la tabla con un nuevo nombre temporal (este nombre no afecta la tabla original))
+SELECT nombreCampo*X FROM nombreTabla (Seleccionando un campo especifico y multiplicando cada valor de campo por X)
+SELECT SUM(nombreCampo) FROM nombreTabla (Seleccionando un campo especifico y sumando todos sus valores, retorna una tabla con el nombre del campo y un registro con el resultado de la suma)
+SELECT DISTINCT nombreCampo FROM nombreTabla (Seleccionando los registros ÚNICOS de un campo especifico, básicamente no muestra valores de campo repetidos)
+
+
+---------------------------------------ORDENANDO--------------------------------------------
+SELECT * FROM nombreTabla ORDER BY nombreCampo ASC (Seleccionando todos los campos de una tabla ordenados de manera ascendente por el campo ingresado)
+SELECT * FROM nombreTabla ORDER BY nombreCampo DESC (Seleccionando todos los campos de una tabla ordenados de manera descendente por el campo ingresado)
+SELECT * FROM nombreTabla ORDER BY RANDOM()  (Seleccionando todos los campos de una tabla ordenados de manera aleatoria)
+SELECT * FROM nombreTabla ORDER BY nombreCampo, nombreCampo2 ASC (Seleccionando todos los campos de una tabla ordenados de manera ascendente por los campos ingresados, en caso de que al ordenarse por el primer campo tengan mismo valor de campo, se ordenan por el valor de campo del segundo campo agregado, basicamente un doble filtro)
+
+
+
+--------------------------------------CONDICIONES-------------------------------------------
+SELECT * FROM nombreTabla WHERE nombreCampo1 = X (Seleccionando TODOS los valores de la tabla tales que nombreCampo1 sea igual a X)
+SELECT * FROM nombreTabla WHERE nombreCampo1 <= X (Seleccionando TODOS los valores de la tabla tales que nombreCampo1 sea menor o igual a X)
+SELECT * FROM nombreTabla WHERE nombreCampo1 >= X (Seleccionando TODOS los valores de la tabla tales que nombreCampo1 sea mayor o igual a X)
+DELETE FROM nombreTabla WHERE nombreCampo1 = X (Eliminando el registro de la tabla donde nombreCampo1 sea igual a X)
+UPDATE nombreTabla SET nombreCampo = nuevoValor WHERE nombreCampo1 = X (Cambiando el valor de un campo dado en los registros en donde se cumpla la condición)
+UPDATE nombreTabla SET nombreCampo = nuevoValor, nombreCampo2 = nuevoValor1 WHERE nombreCampo1 = X (Cambiando los valores de los campos dados en los registros donde se cumpla la condición)
+
+
+------------------------------OPERADORES LÓGICOS O COMPARACION------------------------------
+SELECT * FROM nombreTabla WHERE condicion1 AND condicion2 (Seleccionando todos los registros de la tabla donde se cumpla la condicion1 y la condicion2)
+SELECT * FROM nombreTabla WHERE condicion1 OR condicion2 (Seleccionando todos los registros de la tabla donde se cumpla la condicion1 o la condicion2)
+SELECT * FROM nombreTabla WHERE (condicion1 OR condicion2) AND condicion3 (Seleccionando todos los registros de la tabla donde se cumpla o la condicion1 o la condicion2 y además la condicion3)
+SELECT * FROM nombreTabla WHERE NOT condicion (Seleccionando todos los registros de la tabla donde no se cumpla la condicion)
+SELECT * FROM nombreTabla WHERE nombreCampo IN (valor1,valor2,etc....) (Seleccionando de la tabla todos los registros donde el valor de campo en nombreCampo sea uno de los valores ingresados en la "tupla")
+IN ---> puede usarse en SELECT en UPDATE y en DELETE
+LIMIT limiteResultados (Decimos que el limite de resultados es limiteResultados)
+SELECT * FROM nombreTabla WHERE nombreCampo != X (Seleccionando todos los registros de la tabla donde nombreCampo sea distinto de X)
+SELECT * FROM nombreTabla WHERE nombreCampo BETWEEN valor1 AND valor2 (Seleccionando todos los registros de la tabla donde nombreCampo esté entre el valor1 y el valor2 (valor1>=valor2))
+BETWEEN ---> este operador de comparación sirve para comparar fechas con el formato aa-mm-dd (IMPORTANTE: BETWEEN incluye los valores limites, osea los valores a cada lado del AND)
+FALSE = 0
+TRUE = 1
+LIKE ---> LIKE es un operador de comparación que sirve para "expresiones regulares"
+LIKE ---> % cuando está al principio significa que pueden haber caracteres diferentes antes del texto por el que estoy filtrando, cuando está al final significa que pueden haber caracteres diferentes después del texto por el que estoy filtrando
+SELECT * FROM nombreTabla WHERE nombreCampo LIKE "%textoParaFiltrar%"
+LIKE ---> _ es para decir que DEBE haber UN CARACTER CUALQUIERA
+SELECT * FROM Usuarios WHERE NombreUsuario LIKE "____" (Seleccionando de la tabla Usuarios todos los registros donde el valor del campo NombreUsuario tenga 4 caracteres)
+SELECT * FROM nombreTabla WHERE nombreCampo IS NOT NULL (Seleccionando de la tabla todos los registros donde el valor de campo nombreCampo no sea nulo)
+SELECT * FROM nombreTabla WHERE nombreCampo IS NULL (Seleccionando de la tabla todos los registros donde el valor de campo nombreCampo sea nulo)
+
+
+--------------------------------FUNCIONES DE AGREGACION-------------------------------------
+count(nombreCampo) ---> cuenta todos los valores en ese campo (se podría decir que es como un len() pero que recibe una columna)
+SUM(nombreCampo) ---> suma todos los valores en ese campo
+AVG(nombreCampo) ---> saca el promedio de los valores en ese campo
+ROUND() ---> NO es una función de agregación, es una simple función para cualquier cosa
+ROUND(valorARedondear, cantidadDecimales) ---> redondea el valor a la cantidad de decimales especificada
+MIN(nombreCampo) ---> Encuentra el valor minimo en ese campo
+MAX(nombreCampo) ---> Encuentra el valor maximo en ese campo
+
+
+-----------------------------------GROUP BY AND HAVING--------------------------------------
+GROUP BY ---> Agrupa por valores de campos
+SELECT nombreCampo1, SUM(nombreCampo) FROM nombreTabla GROUP BY nombreCampo1 
+HAVING ---> Para filtrar grupos
+
+
+------------------------------------SUB-CONSULTAS-------------------------------------------
+SELECT nombreCampo, nombreCampo1, (SELECT nombreCampo2 FROM nombreTabla2 WHERE nombreCampo1 = nombreTabla.nombreCampo1) AS nombreCampo2 FROM nombreTabla
+SELECT ProductID, Quantity, (SELECT Price FROM Products WHERE ProductID = OD.ProductID) as Price FROM OrderDetails as OD
+
+
+-----------------------------------JOINS----------------------------------------------------
+
+
+
+-----------------------------------INDICES----------------------------------------------------
+CREATE INDEX nombreIndice ON nombreTabla (nombreCampo) (Creando un indice para mejorar la agilidad en las queries asociadas a ese campo)
+CREATE UNIQUE INDEX nombreIndice ON nombreTabla (nombreCampo1, nombreCampo2) (Creando un indice UNICO compuesto por dos campos de la tabla, es como una pk así que no acepta valores duplicados)
+DROP INDEX nombreIndice (Eliminando un indice)
+
+
+-----------------------------------Vistas (views)----------------------------------------------------
+CREATE VIEW nombreVista AS consulta (Creando una vista de una consulta select que vayamos a reutilizar) 
+DROP VIEW IF EXISTS nombreVista (Eliminando una lista en caso de que exista, usamos el IF EXIST para evitar error, también se puede no usar)
+
+
+-----------------------------------Transacciones----------------------------------------------------
+BEGIN; 
+    UPDATE nombreTabla SET nombreCampo = nuevoValor WHERE nombreCampo = valorACambiar; (Actualizamos el valor de un campo especifico en una tabla)
+COMMIT 
+
+BEGIN ----> Inicia una transacción
+COMMIT ----> Guarda los cambios hechos en una transacción
+ROLLBACK ----> Para volver para atras en los cambios hechos en la transacción (No funciona si ya se acento el cambio con el commit) 
